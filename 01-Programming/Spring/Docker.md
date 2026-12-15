@@ -17,3 +17,18 @@ Container = running instance of that template
 A Dockerfile is a text file containing instructions for building a Docker image.
 #### Relationship:
 Dockerfile → Image → Container
+
+### Creating a .jar file
+To create a `.jar` file we must use the following maven command
+```
+.\mvnw clean package
+```
+
+### Verifying our jar
+To verify that our .jar file is created properly, we can run it from a separate terminal with the following command
+```
+java -jar .\target\name_of_the_file.jar
+```
+
+### Creating a basic docker file
+At the root of the project, we will create a file named exactly `Dockerfile` with no extra extension. 
