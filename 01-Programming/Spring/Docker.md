@@ -31,4 +31,37 @@ java -jar .\target\name_of_the_file.jar
 ```
 
 ### Creating a basic docker file
-At the root of the project, we will create a file named exactly `Dockerfile` with no extra extension. 
+At the root of the project, we will create a file named exactly `Dockerfile` with no extra extension. Inside we will put something simple at first.
+```docker
+FROM eclipse-temurin:21-jre
+
+WORKDIR /app
+
+COPY target/Equipos_API-0.0.1-SNAPSHOT.jar app.jar
+
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "app.jar"]
+```
+
+Here's what each instruction means:
+1. FROM eclipse-temurin:21-jre — Starts with an image containing a Java 21 runtime. Your application needs Java to execute, and this gives the container that runtime.
+2. WORKDIR /app — Sets /app as the working directory inside the container. If it doesn't exist, Docker creates it.
+3. COPY ... — Copies your JAR from your computer into the image, naming it app.jar.
+4. EXPOSE 8080 — Documents that the application listens on port 8080 inside the container. It doesn't actually publish the port to your computer.
+5. ENTRYPOINT [...] — Defines the command Docker executes when the container starts. In this case, it launches your Spring Boot application.
+
+### Building the image
+After creating the Dockerfile, we will execute the following command to create our image
+```shell
+docker build -t image-label .
+```
+- docker build tells Docker to build an image.
+- -t image-label gives the image a name (a tag). "image-label" should be replaced with the desired tag.
+- . tells Docker to use the current folder as its build context — the files Docker is allowed to access for this build.
+
+### Checking for images
+If there are no errors, we can check if our image exists with the following command.
+```shell
+docker images
+```
