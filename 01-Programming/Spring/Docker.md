@@ -79,11 +79,11 @@ Ctrl + C
 ```
 
 ### Some useful commands
-docker ps |	Lists running containers
-docker ps -a |	Lists all containers
-docker stop ID |	Stops a running container
-docker start ID |	Starts an existing stopped container
-docker rm ID |	Deletes a stopped container
+- docker ps |	Lists running containers
+- docker ps -a |	Lists all containers
+- docker stop ID |	Stops a running container
+- docker start ID |	Starts an existing stopped container
+- docker rm ID |	Deletes a stopped container
 
 ### Running a container in the background
 ```shell
