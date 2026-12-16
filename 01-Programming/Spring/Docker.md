@@ -65,3 +65,26 @@ If there are no errors, we can check if our image exists with the following comm
 ```shell
 docker images
 ```
+
+### Running the app in a container
+To run the app in a container we run the following command.
+```shell
+docker run -p 8080:8080 image-label
+```
+
+## Some extra junk
+### Stopping a container
+```shell
+Ctrl + C
+```
+
+### Some useful commands
+docker ps |	Lists running containers
+docker ps -a |	Lists all containers
+docker stop ID |	Stops a running container
+docker start ID |	Starts an existing stopped container
+docker rm ID |	Deletes a stopped container
+
+### Running a container in the background
+```
+```
