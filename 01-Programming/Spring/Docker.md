@@ -86,5 +86,35 @@ docker start ID |	Starts an existing stopped container
 docker rm ID |	Deletes a stopped container
 
 ### Running a container in the background
+```shell
+docker run -d -p 8080:8080 --name convenient-name-for-container image-name
 ```
+. `docker run`:	Create and start a container
+. `-d`:	Detached mode: run in the background
+. `-p 8080:8080`:	Map the ports
+. `--name convenient-name-for-container`:	Give the container a convenient name
+. `equipos-api`:	Use this image
+
+Once the container is running this way, you can check its logs with:
+
+```shell
+docker logs CONTAINER
 ```
+
+or check the continuously with:
+```shell
+docker logs -f CONTAINER
+```
+Using the Ctrl + C command while in this state will just stop the logs instead of stopping the container
+
+## Cheat Sheet
+Build image:	`docker build -t equipos-api .`
+List images:	`docker images`
+Run container:	`docker run -p 8080:8080 equipos-api`
+Run in background:	`docker run -d -p 8080:8080 equipos-api`
+List running containers:	`docker ps`
+List all containers:	`docker ps -a`
+View logs:	`docker logs CONTAINER`
+Stop container:	`docker stop CONTAINER`
+Start stopped container:	`docker start CONTAINER`
+Remove container:	`docker rm CONTAINER`
